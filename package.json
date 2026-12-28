@@ -3,7 +3,12 @@
   "private": true,
   "version": "1.0.0",
   "description": "FELIX personal AI assistant foundation",
-  "workspaces": ["frontend", "backend", "shared", "local-agent"],
+  "workspaces": [
+    "frontend",
+    "backend",
+    "shared",
+    "local-agent"
+  ],
   "scripts": {
     "dev": "concurrently -n frontend,backend -c cyan,magenta \"npm run dev -w frontend\" \"npm run dev -w backend\"",
     "dev:frontend": "npm run dev -w frontend",
@@ -15,5 +20,8 @@
   "devDependencies": {
     "concurrently": "^9.1.2",
     "typescript": "^5.7.3"
+  },
+  "dependencies": {
+    "@types/node": "^22.10.5"
   }
 }
