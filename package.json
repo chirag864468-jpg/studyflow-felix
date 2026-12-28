@@ -1,0 +1,19 @@
+{
+  "name": "felix",
+  "private": true,
+  "version": "1.0.0",
+  "description": "FELIX personal AI assistant foundation",
+  "workspaces": ["frontend", "backend", "shared", "local-agent"],
+  "scripts": {
+    "dev": "concurrently -n frontend,backend -c cyan,magenta \"npm run dev -w frontend\" \"npm run dev -w backend\"",
+    "dev:frontend": "npm run dev -w frontend",
+    "dev:backend": "npm run dev -w backend",
+    "dev:agent": "npm run dev -w local-agent",
+    "build": "npm run build -w shared && npm run build -w backend && npm run build -w frontend && npm run build -w local-agent",
+    "typecheck": "npm run typecheck -w shared && npm run typecheck -w backend && npm run typecheck -w frontend && npm run typecheck -w local-agent"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "typescript": "^5.7.3"
+  }
+}
